@@ -30,8 +30,7 @@ This portfolio is designed as a compact, dependency-light website rather than a 
 
 | Vibe | File | Design |
 | --- | --- | --- |
-| **Red** (default) | `index.html` | Crimson redesign with a vortex hero, glass cards, and a round profile photo. This is what opens first. |
-| **Purple** | `purple.html` | The earlier violet design with the signature-style logo and floating laptop hero. |
+| **Purple** | `index.html` | The single violet design with a floating laptop hero, signature logo, project art and certificate gallery. |
 
 A **Choose your vibe** picker switches between them (see [Two vibes](#two-vibes)).
 
@@ -137,8 +136,8 @@ The repository is intentionally simple. Each vibe is a single self-contained HTM
 
 ```text
 Portfolio-Website/
-├── index.html          # Red vibe (default): markup, styles, JavaScript, vibe picker
-├── purple.html         # Purple vibe: markup, styles, JavaScript, vibe picker
+├── index.html          # The site: markup, styles, JavaScript
+├── assets/             # Project artwork (SVG)
 ├── 404.html            # Tic-tac-toe 404 page, coloured by the chosen vibe
 ├── photo.jpg           # Profile photo
 ├── resume.pdf          # Resume (opened from the red design)
