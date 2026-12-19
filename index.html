@@ -1,6 +1,6 @@
 <!doctype html><html><head>
 <script>try{if(sessionStorage.getItem('vt')){document.documentElement.classList.add('arrive');sessionStorage.removeItem('vt')}}catch(e){}</script>
-<meta charset=utf8><title>Gaushik Kumar Ganesan | Software Developer, 4x Hackathon Finalist</title><meta name="description" content="Gaushik Kumar Ganesan: aspiring software developer with 10+ projects, 10+ hackathons and 4x hackathon finalist. Building AI, agents and software. Open to internships and roles."><meta property="og:title" content="Gaushik Kumar Ganesan | 4x Hackathon Finalist"><meta property="og:description" content="10+ projects. 10+ hackathons. Ready to build for your team."><meta name="theme-color" content="#5b0fa8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<meta charset=utf8><title>Gaushik Kumar Ganesan | Software Developer, 3x Hackathon Finalist</title><meta name="description" content="Gaushik Kumar Ganesan: aspiring software developer with 10+ projects, 10+ hackathons and 3x hackathon finalist. Building AI, agents and software. Open to internships and roles."><meta property="og:title" content="Gaushik Kumar Ganesan | 3x Hackathon Finalist"><meta property="og:description" content="10+ projects. 10+ hackathons. Ready to build for your team."><meta name="theme-color" content="#5b0fa8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .lb{position:fixed;inset:0;z-index:500;display:none;place-items:center;background:rgba(8,6,20,.82);backdrop-filter:blur(6px);padding:1.2rem}
 .lb.on{display:grid}
 .lb-box{max-width:min(94vw,64rem);max-height:92vh;display:flex;flex-direction:column;gap:.8rem;align-items:center}
@@ -158,6 +158,7 @@ html:not(.js) .rv{opacity:1;translate:none}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.asub{margin:1rem 0 0;max-width:46ch;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.5;color:var(--fg2)}
 .statement{margin:0;max-width:34ch;font-weight:700;font-size:clamp(1.4rem,2.3vw,2.15rem);line-height:1.18;letter-spacing:-.01em}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:clamp(2rem,4vw,3.5rem)}
 .stat{padding:1.2rem 1.2rem 1.1rem}
@@ -268,9 +269,18 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
 .panel img{display:block;width:100%;height:100%;object-fit:cover}
 .pcard .plus{margin:.9rem;height:calc(100% - .9rem)}
 .pcard .plus{color:var(--lt)}
+
+/* project previews: show the whole screenshot, never crop */
+.pcard{display:flex;flex-direction:column}
+.pcard:not(.certc) .panel{position:relative;left:auto;bottom:auto;margin:1.4rem 0 0 0;margin-top:auto;height:auto;width:min(74%,36rem);flex:none;border-radius:1.2rem}
+.pcard:not(.certc) .ptext{margin-bottom:1.4rem}
+.pcard:not(.certc) .panel img{width:100%;height:auto;object-fit:contain}
+.pcard:not(.certc) .panel video{width:100%;height:auto;aspect-ratio:1100/619;object-fit:contain}
+.pcard:not(.certc) .panel.art{height:auto}
 @media (max-width:900px){
   .pcard:nth-child(n){grid-column:1/-1}
   .panel{width:84%}
+  .pcard:not(.certc) .panel{width:88%}
   .pcard.certc .panel{max-width:84%}
 }
 
@@ -367,7 +377,7 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
 
   <div class="hero-copy">
     <h1 class="up" style="--d:.15s"><span class="sr">Gaushik: </span>Code that<br>sees ahead</h1>
-    <p class="up" style="--d:.3s" id="focusText">10+ projects shipped. 10+ hackathons fought. 4x finalist. I build AI-powered software that actually works, and I am ready to build it for your team.</p>
+    <p class="up" style="--d:.3s" id="focusText">10+ projects shipped. 10+ hackathons fought. 3x finalist. I build AI-powered software that actually works, and I am ready to build it for your team.</p>
   </div>
 
   <div class="stage" id="stage">
@@ -398,7 +408,7 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
     </div>
   </div>
 
-  <aside class="picker side" style="--d:.45s"><p class="lbl">★ 4× Hackathon Finalist<br>Open to internships &amp; roles</p><a class="pill mag" href="#contact">Hire me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></aside>
+  <aside class="picker side" style="--d:.45s"><p class="lbl">★ 3× Hackathon Finalist<br>Open to internships &amp; roles</p><a class="pill mag" href="#contact">Hire me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></aside>
 
   <div class="foot l up" style="--d:.6s">
     <a class="soc" href="https://github.com/Gaushik2008" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
@@ -416,12 +426,13 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
     <h2 class="title rv">About <span class="o">me</span></h2>
     <div class="about">
       <div>
-        <p class="statement" id="statement">Aspiring software developer, passionate about building meaningful digital experiences. From intelligent AI-powered solutions to practical applications and interactive interfaces, I turn ideas into technology that solves real-world problems.</p>
-        <p class="sih rv"><span>★</span> 4× Hackathon Finalist, and I win at chess too: I play to win.</p>
+        <p class="statement" id="statement">Curiosity drives me. Real-world problems challenge me. Technology is how I respond.</p>
+        <p class="asub rv">Aspiring Software Developer, AI Engineer, and 3× Hackathon Finalist — building intelligent solutions that go beyond the ordinary.</p>
+        <p class="sih rv"><span>★</span> 3× Hackathon Finalist, and I win at chess too: I play to win.</p>
         <div class="stats">
           <div class="stat glass rv" style="--d:.05s"><b data-n="10" data-s="+">0</b><span>Projects built</span></div>
           <div class="stat glass rv" style="--d:.15s"><b data-n="10" data-s="+">0</b><span>Hackathons</span></div>
-          <div class="stat glass rv" style="--d:.25s"><b data-n="4" data-s="×">0</b><span>Achievements<br>Hackathon Finalist · Chess winner</span></div>
+          <div class="stat glass rv" style="--d:.25s"><b data-n="3" data-s="×">0</b><span>Achievements<br>Hackathon Finalist · Chess winner</span></div>
         </div>
       </div>
       <div class="me" id="me">
