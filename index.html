@@ -180,6 +180,19 @@ html:not(.js) .rv{opacity:1;translate:none}
 .tag{font-size:.74rem;font-weight:700;padding:.3rem .7rem;border-radius:999px;background:color-mix(in srgb,var(--c2) 28%,transparent);border:1px solid color-mix(in srgb,var(--lt) 50%,transparent)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+.about{align-items:start;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);row-gap:clamp(1.6rem,3vw,2.6rem)}
+.about .stats{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+.about .asub{max-width:54ch;font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.6}
+.about .statement{font-size:clamp(1.5rem,2.8vw,2.6rem)}
+.asub strong{color:var(--fg)}
+.me{justify-self:stretch;max-width:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:1.4rem;align-self:start;margin-top:0}
+.me .photo{width:min(100%,17rem)}
+.facts{width:100%;margin:0;padding:.5rem 1.3rem}
+.facts div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.8rem;padding:.65rem 0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lt);padding-top:.2rem}
+.facts dd{margin:0;font-size:.9rem;line-height:1.45}
+
 /* skills */
 .marq{overflow:hidden;margin-inline:calc(50% - 50vw);width:100vw;display:grid;gap:.4rem;margin-bottom:clamp(2rem,4vw,3.2rem)}
 .track{display:flex;width:max-content;animation:slide 38s linear infinite;font-family:var(--display);font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.1;text-transform:uppercase;white-space:nowrap}
@@ -327,7 +340,6 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
   .line{font-size:min(30vw,11rem)}
   .device{width:min(70vw,19rem)}
   .about,.pgrid{grid-template-columns:minmax(0,1fr)}
-  .me{aspect-ratio:1.2}
   .chipf.b{right:-2%}
 }
 @media (max-width:560px){
@@ -336,6 +348,12 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
   .stat{padding:.9rem .8rem}
   .stat span{font-size:.7rem}
+}
+@media (max-width:860px){
+  .about{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .about .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -427,18 +445,27 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
     <div class="about">
       <div>
         <p class="statement" id="statement">Curiosity drives me. Real-world problems challenge me. Technology is how I respond.</p>
-        <p class="asub rv">Aspiring Software Developer, AI Engineer, and 3× Hackathon Finalist — building intelligent solutions that go beyond the ordinary.</p>
-        <p class="sih rv"><span>★</span> 3× Hackathon Finalist, and I win at chess too: I play to win.</p>
-        <div class="stats">
-          <div class="stat glass rv" style="--d:.05s"><b data-n="10" data-s="+">0</b><span>Projects built</span></div>
-          <div class="stat glass rv" style="--d:.15s"><b data-n="10" data-s="+">0</b><span>Hackathons</span></div>
-          <div class="stat glass rv" style="--d:.25s"><b data-n="3" data-s="×">0</b><span>Achievements<br>Hackathon Finalist · Chess winner</span></div>
-        </div>
+        <p class="asub rv">I am an <strong>Orchestrator</strong>: I build and direct AI agents that turn real-world problems into working software. Aspiring Software Developer and AI Engineer, studying Computer Science in Chennai.</p>
+        <p class="asub rv">I like owning a build end to end, from a React interface to a FastAPI backend and the agent pipeline behind it. Off the keyboard, I play chess, and I play to win.</p>
+        <p class="sih rv"><span>★</span> Rank #113 of 4,459 · HackerRank Orchestrate</p>
       </div>
       <div class="me" id="me">
         <div class="ring"></div><div class="mask"></div>
         <span class="G">G</span><img class="photo" src="photo.jpg" alt="Gaushik Kumar Ganesan" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">
-              </div>
+        <dl class="facts glass rv">
+          <div><dt>Role</dt><dd>Orchestrator · AI agents</dd></div>
+          <div><dt>Studying</dt><dd>B.E. CSE, S.A. Engineering College, 2025–2029</dd></div>
+          <div><dt>Learning</dt><dd>Full-Stack Web Development Bootcamp, Webzenith Solutions</dd></div>
+          <div><dt>Stack</dt><dd>Python, Java, C, TypeScript, React, FastAPI, Supabase</dd></div>
+          <div><dt>Open to</dt><dd>SDE and software developer internships</dd></div>
+        </dl>
+      </div>
+      <div class="stats">
+        <div class="stat glass rv" style="--d:.05s"><b data-n="10" data-s="+">0</b><span>Projects built</span></div>
+        <div class="stat glass rv" style="--d:.1s"><b data-n="10" data-s="+">0</b><span>Hackathons</span></div>
+        <div class="stat glass rv" style="--d:.15s"><b data-n="3" data-s="×">0</b><span>Hackathon finalist</span></div>
+        <div class="stat glass rv" style="--d:.2s"><b>#113</b><span>of 4,459 at HackerRank Orchestrate</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -499,16 +526,16 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
     <h2 class="title rv">Certifi<span class="o">cations</span></h2>
     <div class="pgrid2">
       <article class="pcard certc c1 rv">
-        <div class="ptext"><p class="stack">NASA Space Apps Challenge 2026</p><h3>Galactic Problem Solver</h3><a class="go" href="certs/nasa.jpg" data-cert="certs/nasa.jpg">View certificate <b>↗</b></a></div>
-        <a class="panel cthumb" href="certs/nasa.jpg" data-cert="certs/nasa.jpg" aria-label="Open Galactic Problem Solver certificate"><img src="certs/nasa.jpg" alt="Galactic Problem Solver certificate" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"></a>
+        <div class="ptext"><p class="stack">HackerRank Orchestrate · December 2026</p><h3>Rank #113 of 4,459, AI Agent Challenge</h3><a class="go" href="certs/hackerrank.jpg" data-cert="certs/hackerrank.jpg">View certificate <b>↗</b></a></div>
+        <a class="panel cthumb" href="certs/hackerrank.jpg" data-cert="certs/hackerrank.jpg" aria-label="Open Rank #113 of 4,459, AI Agent Challenge certificate"><img src="certs/hackerrank.jpg" alt="Rank #113 of 4,459, AI Agent Challenge certificate" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"></a>
       </article>
       <article class="pcard certc c2 rv" style="--d:0.1s">
-        <div class="ptext"><p class="stack">Product Space</p><h3>Agentic AI Hackathon ’26</h3><a class="go" href="certs/agentic.jpg" data-cert="certs/agentic.jpg">View certificate <b>↗</b></a></div>
-        <a class="panel cthumb" href="certs/agentic.jpg" data-cert="certs/agentic.jpg" aria-label="Open Agentic AI Hackathon ’26 certificate"><img src="certs/agentic.jpg" alt="Agentic AI Hackathon ’26 certificate" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"></a>
+        <div class="ptext"><p class="stack">Homingo Hackathon · Edition 01</p><h3>Shortlisted Project, Certificate of Merit</h3><a class="go" href="certs/homingo.jpg" data-cert="certs/homingo.jpg">View certificate <b>↗</b></a></div>
+        <a class="panel cthumb" href="certs/homingo.jpg" data-cert="certs/homingo.jpg" aria-label="Open Shortlisted Project, Certificate of Merit certificate"><img src="certs/homingo.jpg" alt="Shortlisted Project, Certificate of Merit certificate" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"></a>
       </article>
       <article class="pcard certc c2 rv">
-        <div class="ptext"><p class="stack">IIIT Allahabad · Unstop</p><h3>OOSC 4.0 Hackathon</h3><a class="go" href="certs/oosc.jpg" data-cert="certs/oosc.jpg">View certificate <b>↗</b></a></div>
-        <a class="panel cthumb" href="certs/oosc.jpg" data-cert="certs/oosc.jpg" aria-label="Open OOSC 4.0 Hackathon certificate"><img src="certs/oosc.jpg" alt="OOSC 4.0 Hackathon certificate" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"></a>
+        <div class="ptext"><p class="stack">NASA Space Apps Challenge 2026</p><h3>Galactic Problem Solver</h3><a class="go" href="certs/nasa.jpg" data-cert="certs/nasa.jpg">View certificate <b>↗</b></a></div>
+        <a class="panel cthumb" href="certs/nasa.jpg" data-cert="certs/nasa.jpg" aria-label="Open Galactic Problem Solver certificate"><img src="certs/nasa.jpg" alt="Galactic Problem Solver certificate" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"></a>
       </article>
       <article class="pcard certc c1 rv" style="--d:0.1s">
         <div class="ptext"><p class="stack">S.A. Engineering College</p><h3>Chess Runner-Up, 28th Annual Sports Meet</h3><a class="go" href="certs/chess.jpg" data-cert="certs/chess.jpg">View certificate <b>↗</b></a></div>
