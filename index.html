@@ -297,6 +297,22 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
   .pcard.certc .panel{max-width:84%}
 }
 
+/* certificate spotlight viewer */
+.cv{--ink2:color-mix(in srgb,var(--c1) 60%,#000);display:grid;gap:1rem}
+.cv-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,19rem);gap:clamp(1rem,2vw,2rem);align-items:center;padding:clamp(.6rem,1.2vw,1.1rem);border-radius:2rem;background:color-mix(in srgb,var(--lt) 78%,#fff);color:var(--ink2);box-shadow:0 24px 50px rgba(0,0,0,.2)}
+.cv-stage{display:block;aspect-ratio:1.414;border-radius:1.2rem;overflow:hidden;background:#0b0910}
+.cv-stage img{display:block;width:100%;height:100%;object-fit:contain}
+.cv-info h3{margin:.5rem 0 .4rem;font-weight:600;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.15;text-wrap:balance}
+.cv-info p{margin:0}
+.cv-info .go{color:var(--ink2);border-bottom:2px solid currentColor;margin-top:1.2rem}
+.cv-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.cv-tab{display:flex;flex-direction:column;gap:.5rem;padding:.55rem;text-align:left;border-radius:1.1rem;background:color-mix(in srgb,var(--lt) 78%,#fff);color:color-mix(in srgb,var(--c1) 60%,#000);opacity:.7;outline:0 solid #fff;transition:opacity .3s,transform .3s var(--ease)}
+.cv-tab:hover{opacity:1;transform:translateY(-4px)}
+.cv-tab[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 4px #fff}
+.cv-tab:focus-visible{outline:3px solid #fff;outline-offset:7px}
+.cv-tab img{display:block;width:100%;aspect-ratio:1.414;object-fit:contain;border-radius:.7rem;background:#0b0910}
+.cv-tab span{font-weight:700;font-size:.85rem;line-height:1.3;padding:0 .2rem .1rem}
+
 /* contact */
 .big{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3.4rem,12vw,12rem);line-height:.9;margin:0 0 clamp(2rem,4vw,3.4rem)}
 .big .o{color:transparent;-webkit-text-stroke:2px var(--lt)}
@@ -354,6 +370,13 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
 }
 @media (max-width:560px){
   .about .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .cv-main{grid-template-columns:minmax(0,1fr)}
+  .cv-info{padding:0 .5rem .6rem}
+}
+@media (max-width:560px){
+  .cv-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -447,7 +470,7 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
         <p class="statement" id="statement">Curiosity drives me. Real-world problems challenge me. Technology is how I respond.</p>
         <p class="asub rv">I am an <strong>Orchestrator</strong>: I build and direct AI agents that turn real-world problems into working software. Aspiring Software Developer and AI Engineer, studying Computer Science in Chennai.</p>
         <p class="asub rv">I like owning a build end to end, from a React interface to a FastAPI backend and the agent pipeline behind it. Off the keyboard, I play chess, and I play to win.</p>
-        <p class="sih rv"><span>★</span> Rank #113 of 4,459 · HackerRank Orchestrate</p>
+        <p class="sih rv"><span>★</span> Rank #113/4459 · HackerRank Orchestrate</p>
       </div>
       <div class="me" id="me">
         <div class="ring"></div><div class="mask"></div>
@@ -464,7 +487,7 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
         <div class="stat glass rv" style="--d:.05s"><b data-n="10" data-s="+">0</b><span>Projects built</span></div>
         <div class="stat glass rv" style="--d:.1s"><b data-n="10" data-s="+">0</b><span>Hackathons</span></div>
         <div class="stat glass rv" style="--d:.15s"><b data-n="3" data-s="×">0</b><span>Hackathon finalist</span></div>
-        <div class="stat glass rv" style="--d:.2s"><b>#113</b><span>of 4,459 at HackerRank Orchestrate</span></div>
+        <div class="stat glass rv" style="--d:.2s"><b>#113</b><span>Rank #113/4459 · HackerRank Orchestrate</span></div>
       </div>
     </div>
   </div>
@@ -524,24 +547,28 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
   <div class="wrap">
     <p class="kick rv">Proof I compete and win</p>
     <h2 class="title rv">Certifi<span class="o">cations</span></h2>
-    <div class="pgrid2">
-      <article class="pcard certc c1 rv">
-        <div class="ptext"><p class="stack">HackerRank Orchestrate · December 2026</p><h3>Rank #113 of 4,459, AI Agent Challenge</h3><a class="go" href="certs/hackerrank.jpg" data-cert="certs/hackerrank.jpg">View certificate <b>↗</b></a></div>
-        <a class="panel cthumb" href="certs/hackerrank.jpg" data-cert="certs/hackerrank.jpg" aria-label="Open Rank #113 of 4,459, AI Agent Challenge certificate"><img src="certs/hackerrank.jpg" alt="Rank #113 of 4,459, AI Agent Challenge certificate" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"></a>
-      </article>
-      <article class="pcard certc c2 rv" style="--d:0.1s">
-        <div class="ptext"><p class="stack">Homingo Hackathon · Edition 01</p><h3>Shortlisted Project, Certificate of Merit</h3><a class="go" href="certs/homingo.jpg" data-cert="certs/homingo.jpg">View certificate <b>↗</b></a></div>
-        <a class="panel cthumb" href="certs/homingo.jpg" data-cert="certs/homingo.jpg" aria-label="Open Shortlisted Project, Certificate of Merit certificate"><img src="certs/homingo.jpg" alt="Shortlisted Project, Certificate of Merit certificate" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"></a>
-      </article>
-      <article class="pcard certc c2 rv">
-        <div class="ptext"><p class="stack">NASA Space Apps Challenge 2026</p><h3>Galactic Problem Solver</h3><a class="go" href="certs/nasa.jpg" data-cert="certs/nasa.jpg">View certificate <b>↗</b></a></div>
-        <a class="panel cthumb" href="certs/nasa.jpg" data-cert="certs/nasa.jpg" aria-label="Open Galactic Problem Solver certificate"><img src="certs/nasa.jpg" alt="Galactic Problem Solver certificate" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"></a>
-      </article>
-      <article class="pcard certc c1 rv" style="--d:0.1s">
-        <div class="ptext"><p class="stack">S.A. Engineering College</p><h3>Chess Runner-Up, 28th Annual Sports Meet</h3><a class="go" href="certs/chess.jpg" data-cert="certs/chess.jpg">View certificate <b>↗</b></a></div>
-        <a class="panel cthumb" href="certs/chess.jpg" data-cert="certs/chess.jpg" aria-label="Open Chess Runner-Up, 28th Annual Sports Meet certificate"><img src="certs/chess.jpg" alt="Chess Runner-Up, 28th Annual Sports Meet certificate" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"></a>
-      </article>
+    <div class="cv rv">
+      <div class="cv-main">
+        <a class="cv-stage" id="cvStage" href="certs/hackerrank.jpg" data-cert="certs/hackerrank.jpg" aria-label="Open Rank #113/4459 certificate"><img id="cvImg" src="certs/hackerrank.jpg" alt="Rank #113/4459 certificate"></a>
+        <div class="cv-info" aria-live="polite"><p class="stack" id="cvStack">HackerRank Orchestrate · December 2026</p><h3 id="cvTitle">Rank #113/4459</h3><p id="cvDesc">AI Agent Challenge</p><a class="go" id="cvLink" href="certs/hackerrank.jpg" data-cert="certs/hackerrank.jpg">View certificate <b>↗</b></a></div>
+      </div>
+      <div class="cv-tabs">
+        <button type="button" class="cv-tab" aria-pressed="true" data-src="certs/hackerrank.jpg" data-stack="HackerRank Orchestrate · December 2026" data-title="Rank #113/4459" data-desc="AI Agent Challenge"><img src="certs/hackerrank.jpg" alt="" loading="lazy"><span>Rank #113/4459</span></button>
+        <button type="button" class="cv-tab" aria-pressed="false" data-src="certs/homingo.jpg" data-stack="Homingo Hackathon · Edition 01" data-title="Shortlisted | Top 179" data-desc="Certificate of Merit"><img src="certs/homingo.jpg" alt="" loading="lazy"><span>Shortlisted | Top 179</span></button>
+        <button type="button" class="cv-tab" aria-pressed="false" data-src="certs/nasa.jpg" data-stack="NASA Space Apps Challenge 2026" data-title="Galactic Problem Solver" data-desc="Space Apps Challenge certificate"><img src="certs/nasa.jpg" alt="" loading="lazy"><span>Galactic Problem Solver</span></button>
+        <button type="button" class="cv-tab" aria-pressed="false" data-src="certs/chess.jpg" data-stack="S.A. Engineering College" data-title="Chess Runner-Up" data-desc="28th Annual Sports Meet"><img src="certs/chess.jpg" alt="" loading="lazy"><span>Chess Runner-Up</span></button>
+      </div>
     </div>
+    <script>
+    document.querySelectorAll('.cv-tab').forEach(function(t){t.addEventListener('click',function(){
+      var d=t.dataset,$=function(i){return document.getElementById(i)};
+      document.querySelectorAll('.cv-tab').forEach(function(x){x.setAttribute('aria-pressed',x===t)});
+      $('cvImg').src=d.src;$('cvImg').alt=d.title+' certificate';
+      [$('cvStage'),$('cvLink')].forEach(function(a){a.href=d.src;a.dataset.cert=d.src});
+      $('cvStage').setAttribute('aria-label','Open '+d.title+' certificate');
+      $('cvStack').textContent=d.stack;$('cvTitle').textContent=d.title;$('cvDesc').textContent=d.desc;
+    })});
+    </script>
   </div>
 </section>
 
