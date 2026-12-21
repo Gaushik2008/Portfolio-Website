@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @property --n{syntax:'<integer>';inherits:false;initial-value:0}
 .loader{position:fixed;inset:0;z-index:300;background:#0b0910;display:grid;place-items:center;animation:loaderOut .8s cubic-bezier(.7,0,.2,1) 1.25s forwards}
 .loader .sig{height:clamp(4rem,12vw,8rem);max-width:86vw}
-.loader .logo{animation:pulse 1s ease-in-out infinite alternate}
+.loader .logo{animation:sigOut .3s ease .95s forwards}@keyframes sigOut{to{opacity:0;visibility:hidden}}
 .loader .count{position:absolute;right:max(1.2rem,env(safe-area-inset-right,0px));bottom:max(1rem,env(safe-area-inset-bottom,0px));font-family:var(--display);font-size:clamp(4rem,14vw,10rem);line-height:1;color:rgba(255,255,255,.9);font-variant-numeric:tabular-nums}
 /* arriving from the other vibe: skip loader, play a quick staggered entrance */
 .arrive .loader{display:none}
@@ -157,41 +157,32 @@ html:not(.js) .rv{opacity:1;translate:none}
 .tilt:hover::after{opacity:1}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-.asub{margin:1rem 0 0;max-width:46ch;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.5;color:var(--fg2)}
-.statement{margin:0;max-width:34ch;font-weight:700;font-size:clamp(1.4rem,2.3vw,2.15rem);line-height:1.18;letter-spacing:-.01em}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:clamp(2rem,4vw,3.5rem)}
-.stat{padding:1.2rem 1.2rem 1.1rem}
-.stat b{color:var(--lt);display:block;font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,5vw,4rem);line-height:1;font-variant-numeric:tabular-nums}
-.sih{display:inline-flex;align-items:center;gap:.6rem;margin:1.2rem 0 0;padding:.55rem 1.1rem;border-radius:999px;font-weight:700;font-size:.9rem;letter-spacing:.04em;background:color-mix(in srgb,var(--lt) 22%,transparent);border:1px solid color-mix(in srgb,var(--lt) 60%,transparent);color:var(--fg)}
-.sih span{color:var(--lt)}
-.stat span{font-size:.8rem;color:var(--fg2)}
-.me{aspect-ratio:1/1.08;width:100%;max-width:25rem;justify-self:end;overflow:hidden;display:grid;place-items:center;padding:1.2rem}
-.me .ring{position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,var(--c2),#fff,transparent 60%);animation:spin 7s linear infinite;opacity:.55}
-.me .mask{position:absolute;inset:3px;border-radius:calc(1.4rem - 3px);background:color-mix(in srgb,var(--c1) 70%,#000);}
-.me .G{position:relative;font-family:var(--display);font-size:clamp(9rem,15vw,14rem);line-height:1;transform:translateZ(60px)}
-.me .photo{position:relative;z-index:1;width:min(72%,16rem);aspect-ratio:1;border-radius:50%;object-fit:cover;border:0;box-shadow:none;transform:none;margin-bottom:0}
-.me.has-photo .G{display:none}
-.me{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;aspect-ratio:auto}
-.me .ring,.me .mask{display:none}
-.me{align-self:start;margin-top:-.5rem}
-.me .photo{width:min(100%,22rem)}
-.me .tags{position:absolute;left:1.2rem;right:1.2rem;bottom:1.2rem;display:flex;flex-wrap:wrap;gap:.5rem;z-index:2}
-.tag{font-size:.74rem;font-weight:700;padding:.3rem .7rem;border-radius:999px;background:color-mix(in srgb,var(--c2) 28%,transparent);border:1px solid color-mix(in srgb,var(--lt) 50%,transparent)}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-.about{align-items:start;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);row-gap:clamp(1.6rem,3vw,2.6rem)}
-.about .stats{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
-.about .asub{max-width:54ch;font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.6}
-.about .statement{font-size:clamp(1.5rem,2.8vw,2.6rem)}
+#about{padding-block:clamp(4rem,9vh,7rem)}
+#about .title{font-size:clamp(3rem,min(8vw,13vh),7.5rem);margin-bottom:clamp(1.2rem,3vh,2.4rem)}
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1rem,2.6vh,2rem) clamp(2rem,4vw,4.5rem)}
+.intro{align-self:center}
+.statement{margin:0;font-weight:700;font-size:clamp(1.45rem,min(2.5vw,4.4vh),2.4rem);line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+.asub{margin:clamp(.7rem,1.8vh,1.1rem) 0 0;max-width:60ch;font-size:clamp(1rem,min(1.3vw,2.2vh),1.2rem);line-height:1.55;color:var(--fg2)}
 .asub strong{color:var(--fg)}
-.me{justify-self:stretch;max-width:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:1.4rem;align-self:start;margin-top:0}
-.me .photo{width:min(100%,17rem)}
-.facts{width:100%;margin:0;padding:.5rem 1.3rem}
-.facts div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.8rem;padding:.65rem 0;border-top:1px solid var(--line)}
+.sih{display:inline-flex;align-items:center;gap:.6rem;margin:clamp(.9rem,2.2vh,1.4rem) 0 0;padding:.55rem 1.1rem;border-radius:999px;font-weight:700;font-size:.9rem;letter-spacing:.04em;background:color-mix(in srgb,var(--lt) 22%,transparent);border:1px solid color-mix(in srgb,var(--lt) 60%,transparent);color:var(--fg)}
+.sih span{color:var(--lt)}
+.profile{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.1rem,2.6vh,1.8rem) clamp(1.1rem,2vw,1.8rem)}
+.who{display:flex;align-items:center;gap:1.2rem;padding-bottom:clamp(.7rem,1.8vh,1.2rem);border-bottom:1px solid var(--line)}
+.who .photo{width:clamp(5.5rem,17vh,9.5rem);aspect-ratio:1;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px color-mix(in srgb,var(--lt) 60%,transparent)}
+.who p{margin:0;min-width:0}
+.who b{display:block;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.2}
+.who span{color:var(--fg2);font-size:.9rem}
+.facts{margin:0}
+.facts div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.8rem;padding:clamp(.4rem,1.2vh,.8rem) 0;border-top:1px solid var(--line)}
 .facts div:first-child{border-top:0}
 .facts dt{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lt);padding-top:.2rem}
-.facts dd{margin:0;font-size:.9rem;line-height:1.45}
+.facts dd{margin:0;font-size:.92rem;line-height:1.45}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.stat{padding:clamp(.7rem,1.8vh,1.2rem) 1.2rem}
+.stat b{color:var(--lt);display:block;font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,min(4.4vw,7vh),3.8rem);line-height:1.05;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--fg2)}
+.tag{font-size:.74rem;font-weight:700;padding:.3rem .7rem;border-radius:999px;background:color-mix(in srgb,var(--c2) 28%,transparent);border:1px solid color-mix(in srgb,var(--lt) 50%,transparent)}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* skills */
 .marq{overflow:hidden;margin-inline:calc(50% - 50vw);width:100vw;display:grid;gap:.4rem;margin-bottom:clamp(2rem,4vw,3.2rem)}
@@ -297,21 +288,23 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
   .pcard.certc .panel{max-width:84%}
 }
 
-/* certificate spotlight viewer */
-.cv{--ink2:color-mix(in srgb,var(--c1) 60%,#000);display:grid;gap:1rem}
-.cv-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,19rem);gap:clamp(1rem,2vw,2rem);align-items:center;padding:clamp(.6rem,1.2vw,1.1rem);border-radius:2rem;background:color-mix(in srgb,var(--lt) 78%,#fff);color:var(--ink2);box-shadow:0 24px 50px rgba(0,0,0,.2)}
-.cv-stage{display:block;aspect-ratio:1.414;border-radius:1.2rem;overflow:hidden;background:#0b0910}
-.cv-stage img{display:block;width:100%;height:100%;object-fit:contain}
-.cv-info h3{margin:.5rem 0 .4rem;font-weight:600;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.15;text-wrap:balance}
-.cv-info p{margin:0}
-.cv-info .go{color:var(--ink2);border-bottom:2px solid currentColor;margin-top:1.2rem}
+/* spotlight viewer: projects and certifications */
+.cv{--ink2:color-mix(in srgb,var(--c1) 60%,#000);--h:clamp(20rem,66vh,40rem);display:grid;gap:1rem}
+.cv-main{display:flex;align-items:stretch;overflow:hidden;border-radius:1.6rem;background:color-mix(in srgb,var(--lt) 78%,#fff);color:var(--ink2);box-shadow:0 24px 50px rgba(0,0,0,.2)}
+.cv-main[hidden]{display:none}
+.cv-stage{display:block;flex:0 1 calc(var(--h) * var(--ar));min-width:0;align-self:center;aspect-ratio:var(--ar);overflow:hidden}
+.cv-stage img,.cv-stage video{display:block;width:100%;height:100%;object-fit:cover}
+.cv-info{flex:1 0 17rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(1.2rem,2vw,2.2rem)}
+.cv-info h3{margin:.5rem 0 .6rem;font-weight:600;font-size:clamp(1.6rem,2.4vw,2.3rem);line-height:1.15;text-wrap:balance}
+.cv-info .pd{margin:0;font-size:1rem;line-height:1.55}
+.cv-info .go{color:var(--ink2);border-bottom:2px solid currentColor;margin-top:1.2rem;padding-top:0}
 .cv-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-.cv-tab{display:flex;flex-direction:column;gap:.5rem;padding:.55rem;text-align:left;border-radius:1.1rem;background:color-mix(in srgb,var(--lt) 78%,#fff);color:color-mix(in srgb,var(--c1) 60%,#000);opacity:.7;outline:0 solid #fff;transition:opacity .3s,transform .3s var(--ease)}
+.cv-tab{display:flex;flex-direction:column;overflow:hidden;text-align:left;border-radius:1rem;background:color-mix(in srgb,var(--lt) 78%,#fff);color:color-mix(in srgb,var(--c1) 60%,#000);opacity:.68;transition:opacity .3s,transform .3s var(--ease)}
 .cv-tab:hover{opacity:1;transform:translateY(-4px)}
 .cv-tab[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 4px #fff}
 .cv-tab:focus-visible{outline:3px solid #fff;outline-offset:7px}
-.cv-tab img{display:block;width:100%;aspect-ratio:1.414;object-fit:contain;border-radius:.7rem;background:#0b0910}
-.cv-tab span{font-weight:700;font-size:.85rem;line-height:1.3;padding:0 .2rem .1rem}
+.cv-tab img{display:block;width:100%;height:clamp(4.5rem,13vh,8rem);object-fit:cover;object-position:top}
+.cv-tab span{font-weight:700;font-size:.85rem;line-height:1.3;padding:.6rem .7rem}
 
 /* contact */
 .big{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3.4rem,12vw,12rem);line-height:.9;margin:0 0 clamp(2rem,4vw,3.4rem)}
@@ -361,19 +354,17 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
 @media (max-width:560px){
   .cgrid{grid-template-columns:minmax(0,1fr)}
 
-  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+  .stats{gap:.6rem}
   .stat{padding:.9rem .8rem}
   .stat span{font-size:.7rem}
 }
-@media (max-width:860px){
-  .about{grid-template-columns:minmax(0,1fr)}
-}
 @media (max-width:560px){
-  .about .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
-  .cv-main{grid-template-columns:minmax(0,1fr)}
-  .cv-info{padding:0 .5rem .6rem}
+  .cv-main{flex-direction:column}
+  .cv-stage{flex:none;width:100%;align-self:stretch}
+  .cv-info{flex:none}
 }
 @media (max-width:560px){
   .cv-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -466,28 +457,27 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
     <p class="kick rv">Who I am</p>
     <h2 class="title rv">About <span class="o">me</span></h2>
     <div class="about">
-      <div>
+      <div class="intro">
         <p class="statement" id="statement">Curiosity drives me. Real-world problems challenge me. Technology is how I respond.</p>
         <p class="asub rv">I am an <strong>Orchestrator</strong>: I build and direct AI agents that turn real-world problems into working software. Aspiring Software Developer and AI Engineer, studying Computer Science in Chennai.</p>
         <p class="asub rv">I like owning a build end to end, from a React interface to a FastAPI backend and the agent pipeline behind it. Off the keyboard, I play chess, and I play to win.</p>
         <p class="sih rv"><span>★</span> Rank #113/4459 · HackerRank Orchestrate</p>
       </div>
-      <div class="me" id="me">
-        <div class="ring"></div><div class="mask"></div>
-        <span class="G">G</span><img class="photo" src="photo.jpg" alt="Gaushik Kumar Ganesan" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">
-        <dl class="facts glass rv">
+      <aside class="profile glass rv">
+        <div class="who"><img class="photo" src="photo.jpg" alt="Gaushik Kumar Ganesan"><p><b>Gaushik Kumar Ganesan</b><span>Orchestrator · Chennai, India</span></p></div>
+        <dl class="facts">
           <div><dt>Role</dt><dd>Orchestrator · AI agents</dd></div>
           <div><dt>Studying</dt><dd>B.E. CSE, S.A. Engineering College, 2025–2029</dd></div>
           <div><dt>Learning</dt><dd>Full-Stack Web Development Bootcamp, Webzenith Solutions</dd></div>
           <div><dt>Stack</dt><dd>Python, Java, C, TypeScript, React, FastAPI, Supabase</dd></div>
-          <div><dt>Open to</dt><dd>SDE and software developer internships</dd></div>
+          <div><dt>Open to</dt><dd>SDE and AI Engineer internships</dd></div>
         </dl>
-      </div>
+      </aside>
       <div class="stats">
         <div class="stat glass rv" style="--d:.05s"><b data-n="10" data-s="+">0</b><span>Projects built</span></div>
         <div class="stat glass rv" style="--d:.1s"><b data-n="10" data-s="+">0</b><span>Hackathons</span></div>
         <div class="stat glass rv" style="--d:.15s"><b data-n="3" data-s="×">0</b><span>Hackathon finalist</span></div>
-        <div class="stat glass rv" style="--d:.2s"><b>#113</b><span>Rank #113/4459 · HackerRank Orchestrate</span></div>
+        <div class="stat glass rv" style="--d:.2s"><b>#113</b><span>of 4459 · HackerRank Orchestrate</span></div>
       </div>
     </div>
   </div>
@@ -522,23 +512,29 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
   <div class="wrap">
     <p class="kick rv">Shipped, not just planned</p>
     <h2 class="title rv"><span class="o">Pro</span>jects</h2>
-    <div class="pgrid2">
-      <article class="pcard c1 rv">
-        <div class="ptext"><p class="stack">AI | Animation | Storytelling</p><h3>MemoCraft</h3><p class="pd">Turns real memories into animated, story-driven scenes with characters you recognise. Proof I build things people feel, not just things that run.</p><a class="go" href="https://memocraft-wine.vercel.app/" target="_blank" rel="noopener" style="margin-right:1.2rem">Live demo <b>↗</b></a></div>
-        <div class="art panel"><img src="assets/memocraft.jpg" alt="MemoCraft animated memory scene" loading="lazy"></div>
-      </article>
-      <article class="pcard c2 rv" style="--d:0.1s">
-        <div class="ptext"><p class="stack">3D | Simulation | NASA Space Apps</p><h3>NitroGravity</h3><p class="pd">3D space mission design game: assemble a rocket, launch it, and read a debrief that names the exact cause of success or failure. Built for NASA Space Apps.</p><a class="go" href="https://nitrogravity.vercel.app" target="_blank" rel="noopener" style="margin-right:1.2rem">Live demo <b>↗</b></a></div>
-        <div class="art panel"><img src="assets/nitrogravity.jpg" alt="NitroGravity rocket and planet" loading="lazy"></div>
-      </article>
-      <article class="pcard c2 rv">
-        <div class="ptext"><p class="stack">Systems | Agents | Integration</p><h3>Ecosystem</h3><p class="pd">A connected ecosystem of tools and agents that work together as one platform, built to show I can design systems, not just single features.</p></div>
-        <div class="art panel"><video src="assets/ecosystem-demo.webm" poster="assets/ecosystem.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ecosystem jarvis-hub terminal demo"></video></div>
-      </article>
-      <article class="pcard c1 rv" style="--d:0.1s">
-        <div class="ptext"><p class="stack">Web | Review | Hackathon</p><h3>BriefReady</h3><p class="pd">Project-brief review website that checks a brief before the build starts and keeps a ledger of every promise made. Built for an international hackathon with 1000+ participants.</p><a class="go" href="https://brief-ready-xi-teal.vercel.app" target="_blank" rel="noopener" style="margin-right:1.2rem">Live demo <b>↗</b></a></div>
-        <div class="art panel"><img src="assets/briefready.jpg" alt="BriefReady checklist document" loading="lazy"></div>
-      </article>
+    <div class="cv rv">
+      <div class="cv-main" id="pj-0" style="--ar:1.939">
+        <a class="cv-stage" href="https://memocraft-wine.vercel.app/" target="_blank" rel="noopener" aria-label="Open MemoCraft live demo"><img src="assets/memocraft.jpg" alt="MemoCraft animated memory scene" loading="lazy"></a>
+        <div class="cv-info"><p class="stack">AI | Animation | Storytelling</p><h3>MemoCraft</h3><p class="pd">Turns real memories into animated, story-driven scenes with characters you recognise. Proof I build things people feel, not just things that run.</p><a class="go" href="https://memocraft-wine.vercel.app/" target="_blank" rel="noopener">Live demo <b>↗</b></a></div>
+      </div>
+      <div class="cv-main" id="pj-1" style="--ar:1.599" hidden>
+        <a class="cv-stage" href="https://nitrogravity.vercel.app" target="_blank" rel="noopener" aria-label="Open NitroGravity live demo"><img src="assets/nitrogravity.jpg" alt="NitroGravity rocket and planet" loading="lazy"></a>
+        <div class="cv-info"><p class="stack">3D | Simulation | NASA Space Apps</p><h3>NitroGravity</h3><p class="pd">3D space mission design game: assemble a rocket, launch it, and read a debrief that names the exact cause of success or failure. Built for NASA Space Apps.</p><a class="go" href="https://nitrogravity.vercel.app" target="_blank" rel="noopener">Live demo <b>↗</b></a></div>
+      </div>
+      <div class="cv-main" id="pj-2" style="--ar:1.777" hidden>
+        <div class="cv-stage"><video src="assets/ecosystem-demo.webm" poster="assets/ecosystem.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ecosystem jarvis-hub terminal demo"></video></div>
+        <div class="cv-info"><p class="stack">Systems | Agents | Integration</p><h3>Ecosystem</h3><p class="pd">A connected ecosystem of tools and agents that work together as one platform, built to show I can design systems, not just single features.</p></div>
+      </div>
+      <div class="cv-main" id="pj-3" style="--ar:1.423" hidden>
+        <a class="cv-stage" href="https://brief-ready-xi-teal.vercel.app" target="_blank" rel="noopener" aria-label="Open BriefReady live demo"><img src="assets/briefready.jpg" alt="BriefReady checklist document" loading="lazy"></a>
+        <div class="cv-info"><p class="stack">Web | Review | Hackathon</p><h3>BriefReady</h3><p class="pd">Project-brief review website that checks a brief before the build starts and keeps a ledger of every promise made. Built for an international hackathon with 1000+ participants.</p><a class="go" href="https://brief-ready-xi-teal.vercel.app" target="_blank" rel="noopener">Live demo <b>↗</b></a></div>
+      </div>
+      <div class="cv-tabs">
+        <button type="button" class="cv-tab" aria-pressed="true" aria-controls="pj-0"><img src="assets/memocraft.jpg" alt="" loading="lazy"><span>MemoCraft</span></button>
+        <button type="button" class="cv-tab" aria-pressed="false" aria-controls="pj-1"><img src="assets/nitrogravity.jpg" alt="" loading="lazy"><span>NitroGravity</span></button>
+        <button type="button" class="cv-tab" aria-pressed="false" aria-controls="pj-2"><img src="assets/ecosystem.jpg" alt="" loading="lazy"><span>Ecosystem</span></button>
+        <button type="button" class="cv-tab" aria-pressed="false" aria-controls="pj-3"><img src="assets/briefready.jpg" alt="" loading="lazy"><span>BriefReady</span></button>
+      </div>
     </div>
   </div>
 </section>
@@ -548,27 +544,29 @@ a.card:hover .go b,.card:hover a.go b{transform:translate(4px,-4px)}
     <p class="kick rv">Proof I compete and win</p>
     <h2 class="title rv">Certifi<span class="o">cations</span></h2>
     <div class="cv rv">
-      <div class="cv-main">
-        <a class="cv-stage" id="cvStage" href="certs/hackerrank.jpg" data-cert="certs/hackerrank.jpg" aria-label="Open Rank #113/4459 certificate"><img id="cvImg" src="certs/hackerrank.jpg" alt="Rank #113/4459 certificate"></a>
-        <div class="cv-info" aria-live="polite"><p class="stack" id="cvStack">HackerRank Orchestrate · December 2026</p><h3 id="cvTitle">Rank #113/4459</h3><p id="cvDesc">AI Agent Challenge</p><a class="go" id="cvLink" href="certs/hackerrank.jpg" data-cert="certs/hackerrank.jpg">View certificate <b>↗</b></a></div>
+      <div class="cv-main" id="ct-0" style="--ar:1.471">
+        <a class="cv-stage" href="certs/hackerrank.jpg" data-cert="certs/hackerrank.jpg" aria-label="Open Rank #113/4459 certificate"><img src="certs/hackerrank.jpg" alt="Rank #113/4459 certificate" loading="lazy"></a>
+        <div class="cv-info"><p class="stack">HackerRank Orchestrate · December 2026</p><h3>Rank #113/4459</h3><p class="pd">AI Agent Challenge</p><a class="go" href="certs/hackerrank.jpg" data-cert="certs/hackerrank.jpg">View certificate <b>↗</b></a></div>
+      </div>
+      <div class="cv-main" id="ct-1" style="--ar:1.414" hidden>
+        <a class="cv-stage" href="certs/homingo.jpg" data-cert="certs/homingo.jpg" aria-label="Open Shortlisted | Top 179 certificate"><img src="certs/homingo.jpg" alt="Shortlisted | Top 179 certificate" loading="lazy"></a>
+        <div class="cv-info"><p class="stack">Homingo Hackathon · Edition 01</p><h3>Shortlisted | Top 179</h3><p class="pd">Certificate of Merit</p><a class="go" href="certs/homingo.jpg" data-cert="certs/homingo.jpg">View certificate <b>↗</b></a></div>
+      </div>
+      <div class="cv-main" id="ct-2" style="--ar:1.294" hidden>
+        <a class="cv-stage" href="certs/nasa.jpg" data-cert="certs/nasa.jpg" aria-label="Open Galactic Problem Solver certificate"><img src="certs/nasa.jpg" alt="Galactic Problem Solver certificate" loading="lazy"></a>
+        <div class="cv-info"><p class="stack">NASA Space Apps Challenge 2026</p><h3>Galactic Problem Solver</h3><p class="pd">Space Apps Challenge certificate</p><a class="go" href="certs/nasa.jpg" data-cert="certs/nasa.jpg">View certificate <b>↗</b></a></div>
+      </div>
+      <div class="cv-main" id="ct-3" style="--ar:1.445" hidden>
+        <a class="cv-stage" href="certs/chess-state.jpg" data-cert="certs/chess-state.jpg" aria-label="Open State level | Top 20 certificate"><img src="certs/chess-state.jpg" alt="State level | Top 20 certificate" loading="lazy"></a>
+        <div class="cv-info"><p class="stack">Chess Tournament · December 2026</p><h3>State level | Top 20</h3><p class="pd">20th place in the State-Level Chess Tournament, held on 8 December 2026.</p><a class="go" href="certs/chess-state.jpg" data-cert="certs/chess-state.jpg">View certificate <b>↗</b></a></div>
       </div>
       <div class="cv-tabs">
-        <button type="button" class="cv-tab" aria-pressed="true" data-src="certs/hackerrank.jpg" data-stack="HackerRank Orchestrate · December 2026" data-title="Rank #113/4459" data-desc="AI Agent Challenge"><img src="certs/hackerrank.jpg" alt="" loading="lazy"><span>Rank #113/4459</span></button>
-        <button type="button" class="cv-tab" aria-pressed="false" data-src="certs/homingo.jpg" data-stack="Homingo Hackathon · Edition 01" data-title="Shortlisted | Top 179" data-desc="Certificate of Merit"><img src="certs/homingo.jpg" alt="" loading="lazy"><span>Shortlisted | Top 179</span></button>
-        <button type="button" class="cv-tab" aria-pressed="false" data-src="certs/nasa.jpg" data-stack="NASA Space Apps Challenge 2026" data-title="Galactic Problem Solver" data-desc="Space Apps Challenge certificate"><img src="certs/nasa.jpg" alt="" loading="lazy"><span>Galactic Problem Solver</span></button>
-        <button type="button" class="cv-tab" aria-pressed="false" data-src="certs/chess.jpg" data-stack="S.A. Engineering College" data-title="Chess Runner-Up" data-desc="28th Annual Sports Meet"><img src="certs/chess.jpg" alt="" loading="lazy"><span>Chess Runner-Up</span></button>
+        <button type="button" class="cv-tab" aria-pressed="true" aria-controls="ct-0"><img src="certs/hackerrank.jpg" alt="" loading="lazy"><span>Rank #113/4459</span></button>
+        <button type="button" class="cv-tab" aria-pressed="false" aria-controls="ct-1"><img src="certs/homingo.jpg" alt="" loading="lazy"><span>Shortlisted | Top 179</span></button>
+        <button type="button" class="cv-tab" aria-pressed="false" aria-controls="ct-2"><img src="certs/nasa.jpg" alt="" loading="lazy"><span>Galactic Problem Solver</span></button>
+        <button type="button" class="cv-tab" aria-pressed="false" aria-controls="ct-3"><img src="certs/chess-state.jpg" alt="" loading="lazy"><span>State level | Top 20</span></button>
       </div>
     </div>
-    <script>
-    document.querySelectorAll('.cv-tab').forEach(function(t){t.addEventListener('click',function(){
-      var d=t.dataset,$=function(i){return document.getElementById(i)};
-      document.querySelectorAll('.cv-tab').forEach(function(x){x.setAttribute('aria-pressed',x===t)});
-      $('cvImg').src=d.src;$('cvImg').alt=d.title+' certificate';
-      [$('cvStage'),$('cvLink')].forEach(function(a){a.href=d.src;a.dataset.cert=d.src});
-      $('cvStage').setAttribute('aria-label','Open '+d.title+' certificate');
-      $('cvStack').textContent=d.stack;$('cvTitle').textContent=d.title;$('cvDesc').textContent=d.desc;
-    })});
-    </script>
   </div>
 </section>
 
@@ -607,6 +605,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+(function(){const l=$('.loader'),drop=()=>l.remove();l.addEventListener('animationend',e=>{if(e.animationName==='loaderOut')drop()});setTimeout(drop,2600)})();
 (function(){const el=$('.loader .count'),t0=performance.now(),D=1150;
   (function f(t){const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(100*(1-Math.pow(1-k,2.2)))+'%';if(k<1)requestAnimationFrame(f)})(t0)})();
 $$('[data-name]').forEach(e=>e.textContent=ME.name);
@@ -789,6 +788,15 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 startAuto();
 </script>
 
+<script>
+document.querySelectorAll('.cv').forEach(function(v){
+  var tabs=v.querySelectorAll('.cv-tab'),panels=v.querySelectorAll('.cv-main');
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){
+    tabs.forEach(function(x,j){x.setAttribute('aria-pressed',i===j)});
+    panels.forEach(function(p,j){p.hidden=i!==j;var m=p.querySelector('video');if(m){i===j?m.play().catch(function(){}):m.pause()}});
+  })});
+});
+</script>
 <div class="lb" id="lb"><div class="lb-box"><img id="lbimg" alt="Certificate"><div class="lb-bar"><button id="lbx" type="button">Close</button></div></div></div>
 <script>(function(){var lb=document.getElementById("lb"),im=document.getElementById("lbimg");document.addEventListener("click",function(e){var a=e.target.closest("[data-cert]");if(a){e.preventDefault();im.src=a.dataset.cert;lb.classList.add("on")}else if(e.target===lb||e.target.id==="lbx")lb.classList.remove("on")});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")})})();
 /* draggable laptop */
